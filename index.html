@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KISŪ — Japanese Cuisine · Jardins, São Paulo</title>
+<meta name="description" content="Cozinha japonesa contemporânea nos Jardins, sob comando do chef-executivo Anderson Haruo. Omakase, sushi e cozinha quente. Rua Dr. Melo Alves, 506 — São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Inter:wght@200;300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KISŪ — 唯一
+   Paleta: sumi (tinta), washi (papel), shu (vermelho), kin (ouro)
+   ============================================================ */
+:root{
+  --sumi:#0b0b0c;
+  --sumi-2:#131315;
+  --sumi-3:#1b1b1e;
+  --washi:#ece7dd;
+  --washi-2:#b8b3aa;
+  --muted:rgba(236,231,221,.52);
+  --shu:#c1442e;
+  --kin:#b3924f;
+  --hair:rgba(236,231,221,.13);
+  --serif:'Cormorant',Georgia,serif;
+  --jp:'Noto Serif JP',serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--sumi);color:var(--washi);
+  font-family:var(--sans);font-weight:300;line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--shu);color:var(--washi)}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+h1,h2,h3,h4{font-weight:300;line-height:1.12;font-family:var(--serif)}
+.kicker{
+  font-size:.64rem;letter-spacing:.46em;text-transform:uppercase;color:var(--kin);font-weight:400;
+}
+.jp{font-family:var(--jp);font-weight:300}
+.hair{height:1px;background:var(--hair);border:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;padding:1.6rem 0;transition:.45s ease}
+.nav.solid{padding:.85rem 0;background:rgba(11,11,12,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:baseline;gap:.7rem}
+.logo b{font-family:var(--serif);font-size:1.5rem;letter-spacing:.42em;font-weight:400}
+.logo i{font-family:var(--jp);font-style:normal;font-size:.9rem;color:var(--shu);opacity:.9}
+.navlinks{display:flex;align-items:center;gap:2.4rem}
+.navlinks a{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);transition:color .3s;position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--shu);transition:width .35s}
+.navlinks a:hover{color:var(--washi)}
+.navlinks a:hover::after{width:100%}
+.btn{
+  display:inline-block;border:1px solid var(--hair);color:var(--washi);
+  padding:.75rem 1.6rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
+  font-family:var(--sans);background:transparent;cursor:pointer;transition:.4s;
+}
+.btn:hover{border-color:var(--shu);color:var(--shu)}
+.btn.solid{background:var(--shu);border-color:var(--shu);color:#fff}
+.btn.solid:hover{background:#a93a26;border-color:#a93a26;color:#fff}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:.4rem;z-index:110}
+.burger span{display:block;width:24px;height:1px;background:var(--washi);margin:6px 0;transition:.35s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;
+  padding:9rem 0 6rem;
+  background:radial-gradient(120% 80% at 78% 12%,#1e1a19 0%,var(--sumi) 58%);
+}
+.ink{ /* mancha de tinta */
+  position:absolute;right:-8%;top:6%;width:min(58vw,720px);opacity:.5;pointer-events:none;
+  filter:blur(.2px);
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{
+  font-size:clamp(4rem,13vw,10rem);letter-spacing:.14em;line-height:.9;margin:1.4rem 0 0;
+}
+.hero .tagline{
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.75rem);
+  color:var(--washi-2);margin:1.6rem 0 2.4rem;max-width:34ch;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.vert{
+  position:absolute;right:2.2rem;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;font-family:var(--jp);font-size:1.05rem;letter-spacing:.7em;
+  color:var(--muted);z-index:3;
+}
+@media (max-width:900px){.vert{display:none}}
+.hero .meta{
+  position:absolute;left:0;right:0;bottom:2rem;z-index:3;
+  display:flex;gap:2.5rem;flex-wrap:wrap;font-size:.66rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);
+}
+.hero .meta span{display:flex;align-items:center;gap:.7rem}
+.hero .meta span::before{content:"";width:16px;height:1px;background:var(--kin)}
+
+/* ---------- seções ---------- */
+section{padding:clamp(5.5rem,12vw,10rem) 0;position:relative}
+.head{max-width:640px;margin-bottom:3.6rem}
+.head.center{margin-inline:auto;text-align:center}
+.head h2{font-size:clamp(2.3rem,5.6vw,4rem);margin:1rem 0 1.2rem}
+.head p{color:var(--muted);font-size:1rem}
+
+/* filosofia */
+.philo{background:var(--sumi-2);border-block:1px solid var(--hair)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.kanji-card{
+  aspect-ratio:1;border:1px solid var(--hair);display:grid;place-items:center;position:relative;
+  background:radial-gradient(70% 70% at 50% 35%,rgba(179,146,79,.09),transparent 70%);
+}
+.kanji-card .big{font-family:var(--jp);font-size:clamp(6rem,17vw,11rem);color:var(--washi);opacity:.92;line-height:1}
+.kanji-card .cap{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.philo p{color:var(--washi-2);margin-bottom:1.15rem;font-size:1.02rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--hair)}
+.stats b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--kin);line-height:1;font-weight:400}
+.stats span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* menu */
+.menu{background:var(--sumi)}
+.filters{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.2rem}
+.filters button{
+  background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;
+  font-family:var(--sans);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
+  padding:.72rem 1.4rem;transition:.35s;
+}
+.filters button:hover{color:var(--washi)}
+.filters button[aria-selected="true"]{color:var(--shu);border-color:var(--hair);background:rgba(193,68,46,.07)}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  background:transparent;border-top:1px solid var(--hair);border-left:1px solid var(--hair);
+}
+.card{
+  background:var(--sumi);padding:2.2rem 1.9rem;transition:background .45s ease;
+  border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  opacity:0;transform:translateY(16px);animation:up .5s ease forwards;
+}
+@keyframes up{to{opacity:1;transform:none}}
+.card:hover{background:var(--sumi-3)}
+.card .n{font-family:var(--jp);font-size:.72rem;color:var(--shu);letter-spacing:.28em;display:block;margin-bottom:1rem}
+.card h4{font-family:var(--serif);font-size:1.5rem;margin-bottom:.7rem}
+.card p{font-size:.88rem;color:var(--muted);line-height:1.68}
+.card .kind{
+  display:inline-block;margin-top:1.2rem;font-size:.58rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--kin);border:1px solid var(--hair);padding:.26rem .6rem;
+}
+
+/* omakase */
+.omakase{background:linear-gradient(180deg,var(--sumi) 0%,#171412 55%,var(--sumi) 100%)}
+.oma-box{border:1px solid var(--hair);padding:clamp(2rem,5vw,4rem);background:rgba(11,11,12,.6)}
+.toggle{display:inline-flex;border:1px solid var(--hair);margin-bottom:2.6rem}
+.toggle button{
+  background:none;border:0;color:var(--muted);cursor:pointer;font-family:var(--sans);
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;padding:.85rem 1.7rem;transition:.35s;
+}
+.toggle button[aria-pressed="true"]{background:var(--shu);color:#fff}
+.oma-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (min-width:901px){.oma-body>div:first-child{position:sticky;top:110px}}
+.oma-body h3{font-size:clamp(1.9rem,4.4vw,2.8rem);margin-bottom:1rem}
+.oma-body p{color:var(--washi-2)}
+.course{display:flex;gap:1.1rem;padding:.85rem 0;border-bottom:1px solid var(--hair);font-size:.92rem}
+.course b{font-family:var(--serif);color:var(--kin);font-weight:400;min-width:2.4rem}
+.course span{color:var(--muted)}
+
+/* chef */
+.chef{background:var(--sumi-2);border-block:1px solid var(--hair)}
+.chef .split{grid-template-columns:1.1fr .9fr}
+.portrait{
+  aspect-ratio:3/4;border:1px solid var(--hair);position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#22201e,#111);display:grid;place-items:center;
+}
+.portrait svg{width:70%;opacity:.85}
+.portrait .cap{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.4rem;background:linear-gradient(transparent,rgba(11,11,12,.92));font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.45rem,3vw,2.2rem);line-height:1.4;margin:1.4rem 0 1.6rem}
+.chef ul{list-style:none;display:grid;gap:1rem;margin-top:2rem}
+.chef li{border-left:1px solid var(--hair);padding-left:1.2rem}
+.chef li strong{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:.2rem}
+.chef li span{font-size:.86rem;color:var(--muted)}
+
+/* visita */
+.visit{background:var(--sumi)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+.status{display:inline-flex;align-items:center;gap:.65rem;border:1px solid var(--hair);padding:.55rem 1.1rem;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:2rem}
+.status .dot{width:7px;height:7px;border-radius:50%;background:#7fc99a;box-shadow:0 0 10px #7fc99a}
+.status.closed .dot{background:var(--shu);box-shadow:0 0 10px var(--shu)}
+.hrow{display:flex;justify-content:space-between;gap:1.5rem;padding:.9rem 0;border-bottom:1px solid var(--hair);font-size:.92rem}
+.hrow span:first-child{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hrow.today{color:var(--kin)}
+.hrow.today span:first-child{color:var(--kin)}
+.addr{font-family:var(--serif);font-size:1.5rem;margin-bottom:.4rem}
+.phones{display:grid;gap:.35rem;margin:1.4rem 0 2rem}
+.phones a{font-family:var(--serif);font-size:1.35rem;color:var(--kin)}
+.phones a:hover{color:var(--shu)}
+.mapblock{
+  border:1px solid var(--hair);aspect-ratio:16/10;position:relative;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,rgba(236,231,221,.05) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(236,231,221,.05) 0 1px,transparent 1px 44px),
+    #101012;
+  display:grid;place-items:center;margin-top:1.6rem;
+}
+.pin{width:14px;height:14px;border-radius:50%;background:var(--shu);position:relative}
+.pin::after{content:"";position:absolute;inset:-14px;border:1px solid var(--shu);border-radius:50%;opacity:.5;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.mapblock .lbl{position:absolute;bottom:1rem;left:1.2rem;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+/* reserva */
+.book{background:var(--sumi-2);border-top:1px solid var(--hair)}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;border:1px solid var(--hair);padding:clamp(1.7rem,4vw,3rem);background:rgba(11,11,12,.55)}
+.field{display:flex;flex-direction:column;gap:.5rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--kin)}
+.field input,.field select,.field textarea{
+  background:transparent;border:0;border-bottom:1px solid var(--hair);color:var(--washi);
+  font-family:var(--sans);font-weight:300;font-size:.98rem;padding:.6rem 0;outline:none;
+  transition:border-color .3s;border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--shu)}
+.field select option{background:#1b1b1e;color:var(--washi)}
+.field textarea{resize:vertical;min-height:72px}
+.actions{grid-column:1/-1;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+.msg{font-size:.84rem;color:var(--kin);min-height:1.2em}
+.msg.error{color:var(--shu)}
+
+/* footer */
+footer{background:var(--sumi);border-top:1px solid var(--hair);padding:4.5rem 0 2.2rem}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.6rem;margin-bottom:3rem}
+footer h5{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--kin);margin-bottom:1.1rem;font-family:var(--sans);font-weight:400}
+footer p,footer a{color:var(--muted);font-size:.92rem}
+footer a:hover{color:var(--washi)}
+.fbottom{border-top:1px solid var(--hair);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.7rem;color:rgba(236,231,221,.38)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .95s cubic-bezier(.2,.7,.3,1),transform .95s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid,.split,.oma-body,.visit-grid,.fgrid{grid-template-columns:1fr}
+  .chef .split{grid-template-columns:1fr}
+  .kanji-card{aspect-ratio:16/10}
+  .portrait{aspect-ratio:16/11}
+  .form{grid-template-columns:1fr}
+  .ink{opacity:.28;right:-25%;top:auto;bottom:4%}
+  .navlinks{
+    position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:rgba(11,11,12,.98);
+    backdrop-filter:blur(18px);flex-direction:column;justify-content:center;gap:2rem;
+    transform:translateX(100%);transition:transform .45s cubic-bezier(.5,0,.2,1);
+  }
+  .navlinks.open{transform:none}
+  .navlinks a{font-size:.95rem}
+  .burger{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="KISŪ — início">
+      <b>KISŪ</b><i>唯一</i>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#filosofia">A casa</a>
+      <a href="#menu">Menu</a>
+      <a href="#omakase">Omakase</a>
+      <a href="#chef">Chef</a>
+      <a href="#visita">Visita</a>
+      <a href="#reservar" class="btn">Reservar</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <svg class="ink" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="ig" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#c1442e" stop-opacity=".30"/>
+        <stop offset="55%" stop-color="#8d3020" stop-opacity=".13"/>
+        <stop offset="100%" stop-color="#c1442e" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="300" cy="280" r="215" fill="url(#ig)"/>
+    <path d="M108 268c0-104 86-188 192-188 62 0 118 29 153 75-31-30-73-48-119-48-104 0-188 84-188 188 0 62 30 117 76 152-68-31-114-99-114-179z"
+          fill="none" stroke="#c1442e" stroke-width="2.4" opacity=".55"/>
+    <circle cx="300" cy="280" r="188" fill="none" stroke="#ece7dd" stroke-width="1" opacity=".14"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Japanese Cuisine · Jardins</p>
+      <h1>KISŪ</h1>
+      <p class="tagline">Único. Cozinha japonesa contemporânea onde a técnica desaparece e só o ingrediente aparece.</p>
+      <div class="hero-cta">
+        <a href="#reservar" class="btn solid">Reservar mesa</a>
+        <a href="#omakase" class="btn">Conhecer o omakase</a>
+      </div>
+    </div>
+    <div></div>
+  </div>
+
+  <div class="vert jp">唯一無二</div>
+
+  <div class="wrap meta">
+    <span>Rua Dr. Melo Alves, 506</span>
+    <span>Cerqueira César · Jardins</span>
+    <span>Chef Anderson Haruo</span>
+  </div>
+</header>
+
+<!-- ============ FILOSOFIA ============ -->
+<section class="philo" id="filosofia">
+  <div class="wrap split">
+    <div class="kanji-card reveal">
+      <span class="big jp">唯</span>
+      <span class="cap">KISŪ · “único”</span>
+    </div>
+    <div class="reveal">
+      <p class="kicker">A casa</p>
+      <h2 style="font-size:clamp(2.2rem,5.2vw,3.6rem);margin:1rem 0 1.4rem">Nada de moda.<br>Só o essencial.</h2>
+      <p>O KISŪ nasceu em Recife, em 2012, com uma ideia teimosa: cozinha japonesa contemporânea feita com obsessão por três coisas — qualidade do ingrediente, criação e apresentação do prato, e o padrão do serviço. Nessa ordem, sempre.</p>
+      <p>Em 2021 a casa chegou a São Paulo e escolheu os Jardins. O salão é minimalista e cosmopolita: madeira, pouca luz, nenhuma distração. Os pratos chegam montados com a delicadeza de peças pequenas — e desaparecem rápido.</p>
+      <p>Não é fusion pelo susto. É técnica japonesa levada a sério, com liberdade para o calor da brasa e do fogo quando o ingrediente pede.</p>
+      <div class="stats">
+        <div><b>2012</b><span>Fundação · Recife</span></div>
+        <div><b>2021</b><span>Chegada a São Paulo</span></div>
+        <div><b>★★</b><span>Chef bicondecorado Michelin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head center reveal">
+      <p class="kicker">Menu</p>
+      <h2>Assinaturas da casa</h2>
+      <p>Uma seleção do cardápio. A carta completa acompanha o mercado e a estação.</p>
+    </div>
+
+    <div class="filters" role="tablist" id="filters">
+      <button role="tab" aria-selected="true" data-f="todos">Tudo</button>
+      <button role="tab" aria-selected="false" data-f="cru">Crus</button>
+      <button role="tab" aria-selected="false" data-f="quente">Cozinha quente</button>
+      <button role="tab" aria-selected="false" data-f="doce">Doces</button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ OMAKASE ============ -->
+<section class="omakase" id="omakase">
+  <div class="wrap">
+    <div class="head center reveal">
+      <p class="kicker jp">お任せ · Omakase</p>
+      <h2>Deixe com o chef</h2>
+      <p>Sequência conduzida pela cozinha, servida no almoço e no jantar. Sem cardápio: o que chegou de melhor naquele dia define a ordem.</p>
+    </div>
+
+    <div class="oma-box reveal">
+      <div class="toggle" role="group" aria-label="Escolha a sequência">
+        <button aria-pressed="true" data-o="12">12 tempos</button>
+        <button aria-pressed="false" data-o="16">16 tempos</button>
+      </div>
+      <div class="oma-body">
+        <div>
+          <h3 id="omaTitle">Omakase 12</h3>
+          <p id="omaText"></p>
+          <p style="margin-top:1.6rem;color:var(--muted);font-size:.88rem">Servido no balcão e no salão. Restrições alimentares são acomodadas com aviso prévio de 24 horas. Valores sob consulta com a casa.</p>
+          <a href="#reservar" class="btn solid" style="margin-top:1.8rem">Reservar o omakase</a>
+        </div>
+        <div id="omaList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHEF ============ -->
+<section class="chef" id="chef">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">O chef</p>
+      <h2 style="font-size:clamp(2.1rem,5vw,3.4rem);margin:1rem 0 0">Anderson Haruo</h2>
+      <p class="quote">“Peixe bom não precisa de molho. Precisa de corte, de tempo e de alguém prestando atenção.”</p>
+      <p style="color:var(--washi-2)">Chef-executivo do KISŪ, duas vezes reconhecido com estrela Michelin. Assina a carta da casa e conduz o balcão — onde o omakase acontece na frente de quem come.</p>
+      <ul>
+        <li><strong>Corte</strong><span>Cada peixe é trabalhado no dia, no ponto de maturação que o corte pede.</span></li>
+        <li><strong>Fogo</strong><span>A cozinha quente é parte do cardápio, não um apêndice: nitsuke, brasa, tempurá.</span></li>
+        <li><strong>Serviço</strong><span>Padrão de casa de alta gastronomia, do primeiro oshibori à conta.</span></li>
+      </ul>
+    </div>
+    <div class="portrait reveal">
+      <svg viewBox="0 0 200 260" aria-hidden="true">
+        <!-- yanagiba, desenho de linha -->
+        <path d="M100 30c10 22 14 38 14 56v96H86V86c0-18 4-34 14-56z"
+              fill="none" stroke="#ece7dd" stroke-width="1.3" opacity=".75"/>
+        <path d="M100 38v144" stroke="#c1442e" stroke-width="1.2" opacity=".7"/>
+        <path d="M86 176h28" stroke="#ece7dd" stroke-width="1" opacity=".45"/>
+        <rect x="84" y="184" width="32" height="56" rx="3" fill="none" stroke="#b3924f" stroke-width="1.3"/>
+        <path d="M84 196h32" stroke="#b3924f" stroke-width=".8" opacity=".6"/>
+        <text x="100" y="20" text-anchor="middle" fill="#b3924f" font-family="serif" font-size="13" letter-spacing="7" opacity=".85">柳刃</text>
+      </svg>
+      <div class="cap">O balcão · omakase</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISITA ============ -->
+<section class="visit" id="visita">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <p class="kicker">Horários</p>
+      <h2 style="font-size:clamp(2rem,4.6vw,3rem);margin:1rem 0 1.4rem">Almoço e jantar</h2>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">Verificando…</span></div>
+      <div id="hoursList"></div>
+      <p style="color:var(--muted);font-size:.84rem;margin-top:1.4rem">Horários sujeitos a alteração em feriados. Confirme pelo telefone.</p>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Onde estamos</p>
+      <h2 style="font-size:clamp(2rem,4.6vw,3rem);margin:1rem 0 1.4rem">Jardins</h2>
+      <p class="addr">Rua Doutor Melo Alves, 506</p>
+      <p style="color:var(--muted)">Cerqueira César · São Paulo · SP · 01417-010</p>
+      <div class="phones">
+        <a href="tel:+551130611676">(11) 3061-1676</a>
+        <a href="tel:+551130883388">(11) 3088-3388</a>
+      </div>
+      <a class="btn" href="https://www.instagram.com/kisusp/" target="_blank" rel="noopener">@kisusp</a>
+      <div class="mapblock">
+        <span class="pin"></span>
+        <span class="lbl">Melo Alves × Oscar Freire · Jardins</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVA ============ -->
+<section class="book" id="reservar">
+  <div class="wrap">
+    <div class="head center reveal">
+      <p class="kicker">Reservas</p>
+      <h2>Garanta seu lugar</h2>
+      <p>Balcão ou salão. Envie o pedido e a casa confirma por telefone.</p>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <div class="field">
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="fone">Telefone</label>
+        <input id="fone" type="tel" placeholder="(11) 90000-0000" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="data">Data</label>
+        <input id="data" type="date" required>
+      </div>
+      <div class="field">
+        <label for="hora">Horário</label>
+        <select id="hora" required></select>
+      </div>
+      <div class="field">
+        <label for="pess">Pessoas</label>
+        <select id="pess" required></select>
+      </div>
+      <div class="field">
+        <label for="exp">Experiência</label>
+        <select id="exp">
+          <option>À la carte — salão</option>
+          <option>Omakase 12 tempos</option>
+          <option>Omakase 16 tempos</option>
+          <option>Balcão do sushi</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="obs">Observações</label>
+        <textarea id="obs" placeholder="Restrições alimentares, aniversário, preferência de lugar…"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn solid" type="submit">Enviar pedido</button>
+        <a class="btn" href="tel:+551130611676">Ligar agora</a>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo" style="margin-bottom:1.2rem"><b>KISŪ</b><i>唯一</i></div>
+        <p>Cozinha japonesa contemporânea nos Jardins. Ingrediente, criação e serviço — nessa ordem, desde 2012.</p>
+      </div>
+      <div>
+        <h5>Endereço</h5>
+        <p>Rua Doutor Melo Alves, 506<br>Cerqueira César — São Paulo/SP<br>01417-010</p>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <p><a href="tel:+551130611676">(11) 3061-1676</a></p>
+        <p><a href="tel:+551130883388">(11) 3088-3388</a></p>
+        <p><a href="https://www.instagram.com/kisusp/" target="_blank" rel="noopener">@kisusp</a></p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="yr"></span> KISŪ Japanese Cuisine · São Paulo</span>
+      <span>Protótipo de site — proposta de projeto, não é o site oficial do restaurante.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KISŪ — comportamento
+   ============================================================ */
+(function(){
+  'use strict';
+
+  /* ---------- nav ---------- */
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navlinks');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('open'); burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- reveal ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.14, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- menu ---------- */
+  var DISHES = [
+    {n:'刺身', t:'Sashimi Haruo', d:'Finas fatias de peixe do dia com ovas de capelin orange. O prato que leva o nome do chef.', f:'cru', k:'Assinatura'},
+    {n:'鮪',  t:'Wasabi Sesame Tuna', d:'Filé de atum selado, crosta de gergelim e purê de wasabi fresco.', f:'cru', k:'Assinatura'},
+    {n:'鮭',  t:'Tartare Salmão Ikura', d:'Barriga de salmão em tartare, coroada com ovas de salmão.', f:'cru', k:''},
+    {n:'寿司', t:'Seleção de sushis', d:'Cortes do balcão, montados peça a peça conforme a chegada do peixe.', f:'cru', k:''},
+    {n:'海老', t:'Ebi Sweet Chili', d:'Tempurá de camarão ao sweet chili de damasco. Crocante por fora, doce no fim.', f:'quente', k:'Assinatura'},
+    {n:'煮付', t:'Salmão Nitsuke', d:'Salmão cozido em baixa temperatura no caldo tradicional, textura de manteiga.', f:'quente', k:''},
+    {n:'蛸',  t:'Takô Nametake', d:'Polvo grelhado com aligot de inhame e nametake.', f:'quente', k:'Assinatura'},
+    {n:'串',  t:'Robata do dia', d:'Cortes na brasa, temperados apenas com sal e a fumaça certa.', f:'quente', k:''},
+    {n:'貝',  t:'Molusco da estação', d:'Vieira ou ostra, conforme a maré, com ponzu cítrico da casa.', f:'cru', k:''},
+    {n:'汁',  t:'Sopa do dia', d:'Caldo claro, feito na manhã do serviço, com o que a cozinha guardou de melhor.', f:'quente', k:''},
+    {n:'抹茶', t:'Matchá da casa', d:'Sobremesa de matchá cerimonial, doçura contida.', f:'doce', k:''},
+    {n:'胡麻', t:'Creme de gergelim negro', d:'Sedoso, levemente salgado, com toque de sakê.', f:'doce', k:''}
+  ];
+
+  var cards = document.getElementById('cards');
+  var filters = document.getElementById('filters');
+
+  function render(f){
+    cards.innerHTML = '';
+    DISHES.filter(function(d){ return f === 'todos' || d.f === f; })
+      .forEach(function(d, i){
+        var el = document.createElement('article');
+        el.className = 'card';
+        el.style.animationDelay = (i * 55) + 'ms';
+        el.innerHTML = '<span class="n jp">' + d.n + '</span><h4>' + d.t + '</h4><p>' + d.d + '</p>' +
+                       (d.k ? '<span class="kind">' + d.k + '</span>' : '');
+        cards.appendChild(el);
+      });
+  }
+  filters.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    filters.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+    b.setAttribute('aria-selected','true');
+    render(b.dataset.f);
+  });
+  render('todos');
+
+  /* ---------- omakase ---------- */
+  var OMA = {
+    '12':{
+      title:'Omakase 12',
+      text:'Doze tempos que atravessam o cru, o quente e o doce. A sequência clássica da casa — o caminho mais direto para entender a cozinha do KISŪ.',
+      list:[
+        'Aperitivo do dia','Sashimi de abertura','Peixe branco maturado','Atum, três cortes',
+        'Tempurá leve','Prato de brasa','Sushi — cinco peças','Molusco da estação',
+        'Nitsuke','Peça de encerramento','Sopa','Doce da casa'
+      ]
+    },
+    '16':{
+      title:'Omakase 16',
+      text:'A sequência longa. Mais cortes, mais fogo e as peças que o chef guarda para quem tem tempo de sentar no balcão sem pressa.',
+      list:[
+        'Aperitivo do dia','Ostra da estação','Sashimi de abertura','Peixe branco maturado',
+        'Atum, três cortes','Tartare com ovas','Tempurá leve','Prato de brasa',
+        'Robata do chef','Sushi — oito peças','Molusco da estação','Nitsuke',
+        'Peça de encerramento','Sopa','Doce da casa','Matchá'
+      ]
+    }
+  };
+
+  var toggle = document.querySelector('.toggle');
+  var omaTitle = document.getElementById('omaTitle');
+  var omaText = document.getElementById('omaText');
+  var omaList = document.getElementById('omaList');
+
+  function renderOma(key){
+    var o = OMA[key];
+    omaTitle.textContent = o.title;
+    omaText.textContent = o.text;
+    omaList.innerHTML = '';
+    o.list.forEach(function(c, i){
+      var el = document.createElement('div');
+      el.className = 'course';
+      el.style.opacity = 0;
+      el.innerHTML = '<b>' + String(i + 1).padStart(2,'0') + '</b><span>' + c + '</span>';
+      omaList.appendChild(el);
+      setTimeout(function(){ el.style.transition = 'opacity .4s'; el.style.opacity = 1; }, i * 32);
+    });
+  }
+  toggle.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    toggle.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    b.setAttribute('aria-pressed','true');
+    renderOma(b.dataset.o);
+  });
+  renderOma('12');
+
+  /* ---------- horários ---------- */
+  var HOURS = [
+    {k:1,label:'Segunda',ranges:[[12,15],[19,23.5]],txt:'12h–15h · 19h–23h30'},
+    {k:2,label:'Terça',  ranges:[[12,15],[19,23.5]],txt:'12h–15h · 19h–23h30'},
+    {k:3,label:'Quarta', ranges:[[12,15],[19,23.5]],txt:'12h–15h · 19h–23h30'},
+    {k:4,label:'Quinta', ranges:[[12,15],[19,24]],  txt:'12h–15h · 19h–00h'},
+    {k:5,label:'Sexta',  ranges:[[12,15],[19,24]],  txt:'12h–15h · 19h–00h'},
+    {k:6,label:'Sábado', ranges:[[13,17],[19,24]],  txt:'13h–17h · 19h–00h'},
+    {k:0,label:'Domingo',ranges:[[13,18]],          txt:'13h–18h'}
+  ];
+
+  function spNow(){
+    var parts = new Intl.DateTimeFormat('en-US',{
+      timeZone:'America/Sao_Paulo', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false
+    }).formatToParts(new Date());
+    var get = function(t){ return parts.find(function(p){ return p.type === t; }).value; };
+    var map = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    return {day: map[get('weekday')], h: parseInt(get('hour'),10) + parseInt(get('minute'),10)/60};
+  }
+
+  var now = spNow();
+  var list = document.getElementById('hoursList');
+  HOURS.forEach(function(d){
+    var r = document.createElement('div');
+    r.className = 'hrow' + (d.k === now.day ? ' today' : '');
+    r.innerHTML = '<span>' + d.label + '</span><span>' + d.txt + '</span>';
+    list.appendChild(r);
+  });
+  var today = HOURS.filter(function(d){ return d.k === now.day; })[0];
+  var open = today.ranges.some(function(r){ return now.h >= r[0] && now.h < r[1]; });
+  document.getElementById('statusText').textContent = open ? 'Aberto agora' : 'Fechado no momento';
+  if(!open) document.getElementById('status').classList.add('closed');
+
+  /* ---------- reserva ---------- */
+  var hora = document.getElementById('hora');
+  ['12:00','12:30','13:00','13:30','14:00','19:00','19:30','20:00','20:30','21:00','21:30','22:00']
+    .forEach(function(h){ hora.add(new Option(h, h)); });
+  hora.value = '20:00';
+
+  var pess = document.getElementById('pess');
+  for(var i = 1; i <= 10; i++) pess.add(new Option(i + (i === 1 ? ' pessoa' : ' pessoas'), i));
+  pess.value = '2';
+
+  var data = document.getElementById('data');
+  var d1 = new Date(); d1.setDate(d1.getDate() + 1);
+  data.value = d1.toISOString().slice(0,10);
+  data.min = new Date().toISOString().slice(0,10);
+
+  var form = document.getElementById('form');
+  var msg = document.getElementById('msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = document.getElementById('nome').value.trim();
+    var fone = document.getElementById('fone').value.trim();
+    if(nome.length < 3){
+      msg.className = 'msg error'; msg.textContent = 'Informe seu nome.';
+      document.getElementById('nome').focus(); return;
+    }
+    if(fone.replace(/\D/g,'').length < 10){
+      msg.className = 'msg error'; msg.textContent = 'Informe um telefone com DDD.';
+      document.getElementById('fone').focus(); return;
+    }
+    var dd = new Date(data.value + 'T12:00:00');
+    var human = dd.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+    msg.className = 'msg';
+    msg.textContent = 'Obrigado, ' + nome.split(' ')[0] + '. ' +
+      document.getElementById('exp').value + ' · ' + pess.value + ' · ' + human + ' às ' + hora.value +
+      '. Confirme pelo (11) 3061-1676.';
+    form.querySelector('button[type=submit]').textContent = 'Pedido preparado';
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
